@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xubia's Quills</title>
+<!-- Google Fonts for a flowy, elegant style -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Fonts for headings and buttons -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" /> <!-- For stylish buttons -->
+<style>
+  body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background-color: #f5deb3;
+    color: #000;
+    position: relative;
+    border: 2px solid #4B2E1A;
+  }
+
+  header {
+    background-color: navy;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5em;
+    color: #ffffff;
+    letter-spacing: 2px;
+  }
+
+  /* Style for nav buttons with font, size, and faint border */
+  nav {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  /* Style for the about button to match others */
+  #aboutBtn {
+    font-family: 'Pacifico', cursive; /* Stylish font for buttons */
+    font-size: 1.2em; /* Bigger size */
+    color: #4B2E1A; /* Text color only, no border */
+    background: transparent;
+    border: none; /* No border for about button */
+    cursor: pointer;
+    padding: 10px 20px;
+    transition: all 0.3s;
+    text-transform: uppercase; /* All caps */
+  }
+
+  /* Hover effect for about button */
+  #aboutBtn:hover {
+    color: #8B4513; /* darker on hover */
+    transform: scale(1.05);
+  }
+
+  /* Style for other buttons - larger and stylish font, no borders, all caps */
+  nav button {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3em;
+    background: transparent;
+    /* Remove border from all buttons */
+    border: none;
+    /* Make text uppercase */
+    text-transform: uppercase;
+    color: #4B2E1A;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s;
+  }
+
+  /* Hover effect for other buttons */
+  nav button:hover {
+    /* Optional: keep hover effects if desired */
+    /* border-color: rgba(75, 46, 26, 0.4); */ /* no border so no effect here */
+    color: #8B4513;
+    transform: scale(1.05);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  section {
+    display: none;
+  }
+
+  section.active {
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Orbitron', sans-serif;
+    border-bottom: 2px solid #4B2E1A; 
+    padding-bottom: 10px;
+    margin-top: 20px;
+    font-size: 2em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #4B2E1A;
+  }
+
+  /* Style for about me page to be more open and spacious */
+  #about {
+    background-color: #fff8dc;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 20px;
+  }
+
+  #about h2 {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+  }
+
+  #about p, #about ul {
+    font-family: 'Orbitron', sans-serif;
+    line-height: 1.8;
+    font-size: 1.1em;
+    margin: 15px 0;
+  }
+
+  #about ul {
+    padding-left: 20px;
+  }
+
+  /* Additional styling for "Thank you" note and quote at the end */
+  #about .footer-note {
+    margin-top: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2em;
+    text-align: center;
+  }
+
+  #about .footer-note i {
+    font-style: italic;
+  }
+
+  /* Modal styles with dark background for reading */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Updated modal content style for readability */
+  .modal-content {
+    background: #222; /* dark background */
+    color: #fff; /* light text */
+    max-width: 700px;
+    margin: 100px auto;
+    padding: 30px;
+    border-radius: 15px;
+    font-family: 'Arial', sans-serif;
+    font-size: 1.2em;
+    line-height: 1.6;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    cursor: pointer;
+    font-size: 1.5em;
+    color: #4B2E1A;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #4B2E1A;
+    background-color: #fff;
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  @media(max-width: 700px){
+    body {
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- Header without image -->
+<header>
+  <h1>Xubia's Quills</h1>
+</header>
+
+<!-- Navigation Buttons -->
+<nav>
+  <button onclick="showSection('blogs')">Blogs</button>
+  <button onclick="showSection('poetry')">Poetry</button>
+  <button onclick="showSection('add')">Add New</button>
+  <button id="aboutBtn" onclick="showSection('about')">About Me</button>
+</nav>
+
+<div class="container">
+  <!-- Blog Section -->
+  <section id="blogs">
+    <h2>My Blogs</h2>
+    <div id="blog-articles"></div>
+  </section>
+
+  <!-- Poetry Section -->
+  <section id="poetry">
+    <h2>My Poems</h2>
+    <div id="poem-articles"></div>
+  </section>
+
+  <!-- Add New Article -->
+  <section id="add">
+    <h2>Add New Article</h2>
+    <form id="addForm">
+      <label>Type:</label><br/>
+      <select id="articleType" required>
+        <option value="blog">Blog</option>
+        <option value="poetry">Poetry</option>
+      </select><br/><br/>
+      <label>Title:</label><br/>
+      <input type="text" id="articleTitle" required/><br/>
+      <label>Content:</label><br/>
+      <textarea id="articleContent" rows="6" required></textarea><br/>
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+    <br/>
+    <button onclick="showSection('blogs')">Back to Blogs</button>
+  </section>
+
+  <!-- About Me Page -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello there, I'm Zubia, I'm 18 years old- Gemini. - a curious soul who wants to explore all the Y's of the world. I etch emotions in my poetry. I aspire to become a radiologist and lead the field with honesty, zeal and everlasting enthusiasm.</p>
+    <h3>My Accomplishments</h3>
+    <ul>
+      <li>Active participant in inter-institutional mass communication programs.</li>
+      <li>One of the best rankers in Biology and Physics Country-Level Examinations.</li>
+    </ul>
+    <p>If I had to pick from something which interests me it would be :</p>
+    <ul>
+      <li>Playing Chess</li>
+      <li>Soaking in knowledge from research papers</li>
+      <li>Interior Designing</li>
+    </ul>
+    <div class="footer-note">
+      <p>Thank you for your valuable time, I highly appreciate it.</p>
+      <p><i>"far dearer are the labours of the heart than all the gold the world can weigh." - Zubia</i></p>
+    </div>
+  </section>
+</div>
+
+<!-- Modal for viewing article details (unchanged) -->
+<div class="modal" id="viewModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalContent"></p>
+    <div class="stats" id="articleStats"></div>
+    <h4>Comments</h4>
+    <div id="commentsSection"></div>
+    <!-- Removed the comment button and input -->
+  </div>
+</div>
+
+<script>
+  let articles = { blog: [], poetry: [] };
+  let currentViewArticle = null;
+
+  if (!localStorage.getItem('articles')) {
+    articles = {
+      blog: [{id: Date.now(), title: "My First Blog", content: "This is my first blog post.", views:0, comments:[], createdAt: new Date()}],
+      poetry: [{id: Date.now() + 1, title: "My First Poem", content: "Roses are red...", views:0, comments:[], createdAt: new Date()}]
+    };
+  } else {
+    articles = JSON.parse(localStorage.getItem('articles'));
+  }
+
+  function saveArticles() {
+    localStorage.setItem('articles', JSON.stringify(articles));
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'blogs') displayArticles('blog');
+    if (id === 'poetry') displayArticles('poetry');
+  }
+
+  showSection('blogs');
+
+  function displayArticles(type) {
+    const container = document.getElementById(type==='blog'?'blog-articles':'poem-articles');
+    container.innerHTML = '';
+    articles[type].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    articles[type].forEach(article => {
+      const div = document.createElement('div');
+      div.className='article-preview';
+      div.innerHTML=`
+        <h3>${article.title}</h3>
+        <div class="stats">
+          Views: ${article.views} | Comments: ${article.comments.length}
+        </div>
+        <p>${article.content.substring(0, 100)}${article.content.length > 100 ? '...' : ''}</p>
+        <button onclick="viewArticle(${article.id})">Read More</button>
+        <button onclick="deleteArticle('${type}', ${article.id})" style="margin-left:10px;">Delete</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  document.getElementById('addForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const type = document.getElementById('articleType').value;
+    const title = document.getElementById('articleTitle').value;
+    const content = document.getElementById('articleContent').value;
+    const newArticle = { id: Date.now(), title, content, views:0, comments:[], createdAt: new Date() };
+    articles[type].push(newArticle);
+    saveArticles();
+    if (type==='blog') displayArticles('blog');
+    else displayArticles('poetry');
+    showSection('blogs');
+    document.getElementById('addForm').reset();
+  });
+
+  function viewArticle(id) {
+    let found = null;
+    for (const type in articles) {
+      const a=articles[type].find(a=>a.id===id);
+      if (a) { found=a; break; }
+    }
+    if (found) {
+      found.views+=1; saveArticles();
+      document.getElementById('viewModal').style.display='block';
+      document.getElementById('modalTitle').innerText=found.title;
+      document.getElementById('modalContent').innerText=found.content;
+      document.getElementById('articleStats').innerText=`Views: ${found.views} | Comments: ${found.comments.length}`;
+      currentViewArticle=found;
+      const commentsDiv=document.getElementById('commentsSection');
+      commentsDiv.innerHTML='';
+      if (found.comments.length===0) commentsDiv.innerHTML='No comments yet.';
+      else found.comments.forEach(c=>{
+        const cDiv=document.createElement('div');
+        cDiv.style.border='1px solid #4B2E1A';
+        cDiv.style.padding='5px';
+        cDiv.style.margin='5px 0';
+        cDiv.innerText=c;
+        commentsDiv.appendChild(cDiv);
+      });
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('viewModal').style.display='none';
+  }
+
+  // Removed showCommentInput and addComment functions
+  function deleteArticle(type,id) {
+    articles[type]=articles[type].filter(a=>a.id!==id);
+    saveArticles();
+    displayArticles(type);
+  }
+</script>
+</body>
+</html>
